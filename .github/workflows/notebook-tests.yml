@@ -1,0 +1,22 @@
+name: Notebook regression tests
+
+on:
+  pull_request:
+    paths:
+      - 'Проект 12*/**'
+      - 'tests/test_toxic_comments.py'
+      - '.github/workflows/notebook-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  toxic-comments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install scikit-learn==1.10.0
+      - run: python -m unittest discover -s tests -v
